@@ -17,15 +17,188 @@
 <link rel="stylesheet" href="assets/simulator/tutorial.css?v=layout-3">
 <link rel="stylesheet" href="assets/simulator/bug-report.css?v=1">
 <link rel="stylesheet" href="assets/simulator/mobile-redesign.css?v=4">
+<style>
+.plano-entrada{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px;background:#1d3556;color:white;padding:clamp(20px,4vw,48px)}
+#setup.shell{max-width:1180px}
+#setup .plano-entrada h1{font:700 clamp(38px,5vw,68px)/.99 Georgia,serif;letter-spacing:-.045em;margin:8px 0 16px}
+.plano-entrada .intro,.plano-entrada .turn-help,.plano-entrada .session-note{color:#dbe7f6}
+.plano-entrada .intro{font-size:16px;margin-bottom:24px}
+.plano-entrada .section-title{margin:0 0 9px;color:white}
+.plano-entrada .years{gap:4px}
+.plano-entrada .choice{padding:9px 2px;background:#263f60;color:white;border:1px solid #6b819d;border-radius:0}
+.plano-entrada .choice small{color:#dbe7f6}
+.plano-entrada .choice.active{background:#fff;color:#1d3556;box-shadow:inset 0 -3px #d39a31}
+.plano-entrada .choice.active small{color:#415777}
+.plano-entrada .start-button{background:white;color:#1d3556;border-radius:0;margin:12px 0 0;width:auto;max-width:100%}
+.plano-entrada .session-note{text-align:left;margin:8px 0 0}
+.plano-entrada .turn-help{margin:9px 0 0}
+.plano-demo{min-width:0;margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;border-left:1px solid #57718f;padding-left:23px}
+.plano-vista{position:relative;overflow:hidden;background:#182e4b;min-height:clamp(200px,23vw,300px)}
+.plano-vista canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.plano-rotulo{position:absolute;top:10px;font:700 10px/1.35 ui-monospace,monospace;color:#fff;background:#182e4b;padding:4px 6px;pointer-events:none}
+.plano-rotulo:first-of-type{left:10px}.plano-rotulo:last-of-type{right:10px}
+.plano-estado{font:700 13px/1.5 system-ui;color:#fff;margin:12px 0 0;min-height:1.5em}
+.plano-lectura{margin:28px 0}
+.plano-lectura .how-to-play,.plano-lectura .disclaimer{margin:0;padding:20px;border:0;border-radius:0;color:#1d3556;background:transparent}
+.plano-lectura .how-to-play > strong,.plano-lectura .disclaimer > strong{display:block;font:700 22px/1.15 Georgia,serif;text-transform:none;letter-spacing:0;margin:0 0 14px;color:#1d3556}
+.plano-lectura .how-to-play ul{list-style:none;padding:0;margin:0;gap:10px}
+.plano-lectura .how-to-play li,.plano-lectura .disclaimer p{color:#1d3556;font-size:14px;line-height:1.55}
+.plano-textos{border-top:2px solid #1d3556;border-bottom:1px solid #c3ceda}
+.plano-textos .how-to-play li+li{border-top:1px solid #c3ceda;padding-top:8px}
+.plano-textos .disclaimer{background:#eef1f6}
+@media(max-width:850px){.plano-entrada{grid-template-columns:1fr;gap:23px}.plano-demo{border-left:0;border-top:1px solid #57718f;padding:17px 0 0}}
+</style>
 <link rel="stylesheet" href="assets/simulator/remote-client.css?v=static-ui-3"></head>
 <body>
 <header><div class="shell"><a href="index.html" class="brand"><img src="assets/brand/vivienda-thinktank-logo-final.png" alt="">VIVIENDA <span style="font-weight:400">SIMULATOR</span></a><span id="sim-version" class="version-label">Alfa 0.13</span></div></header>
 <main>
 <section class="shell setup" id="setup">
-<h1>Bienvenido a Vivienda Simulator.</h1><p class="intro">¿Eres capaz de solucionar el problema de la vivienda?</p>
-<div class="card config"><aside class="how-to-play"><strong>Cómo jugar</strong><ul><li>Gobierna la vivienda de <strong>España desde enero de 2027</strong> durante los años que elijas.</li><li>Cada turno dura <strong>3 meses</strong>. Puedes preparar <strong>hasta 5 medidas</strong> o avanzar sin ninguna.</li><li>Elige cuánto aplicar y <strong>cómo pagarlo</strong> con impuestos o recortes de otras partidas.</li><li>Sigue los <strong>precios, anuncios y felicidad</strong> para comprobar las consecuencias.</li><li>Busca <strong>mejorar el acceso a la vivienda</strong>. Los resultados llevan tiempo y las decisiones tienen costes.</li></ul></aside><h2 class="section-title">¿Cuántos años quieres jugar?</h2><div class="years" id="years"></div><p class="turn-help">La partida comienza en enero de 2027.</p></div>
-<button class="primary start-button" id="start">Empezar partida <span>→</span></button><p class="session-note">Juega la partida de una vez.</p>
-<div class="disclaimer"><strong>IMPORTANTE</strong><p>El objetivo de este juego <b>no es dar una batería de soluciones perfectas que arreglen el drama del alquiler en España</b>. Es hacer pedagogía, introducir algunas soluciones a los jugadores y, sobre todo, <b>demostrar que no hay una solución rápida y sin coste para el problema</b>.</p><p><u>Cualquier solución pasa por establecer un plan a largo plazo que, sin duda, tendrá costes, ya sean económicos o políticos.</u></p><p>Es un problema estructural que necesita cambios estructurales.</p><p>Los datos y efectos del juego son simplificaciones que combinan desde un mando único competencias nacionales, autonómicas y locales.</p></div>
+<div class="plano-entrada"><div><h1>Bienvenido a Vivienda Simulator.</h1><p class="intro">¿Eres capaz de solucionar el problema de la vivienda?</p><h2 class="section-title">¿Cuántos años quieres jugar?</h2><div class="years" id="years"></div><p class="turn-help">La partida comienza en enero de 2027.</p><button class="primary start-button" id="start">Empezar partida <span>→</span></button><p class="session-note">Juega la partida de una vez.</p></div><figure class="plano-demo">
+  <div class="plano-vista">
+    <canvas id="plano-barrio" width="1000" height="500" role="img" aria-label="Plano esquemático de un barrio. El color muestra el paso del suelo habilitado a las obras y a las viviendas terminadas."></canvas>
+    <span class="plano-rotulo" hidden>Con la medida</span>
+    <span class="plano-rotulo" hidden>Sin la medida</span>
+  </div>
+  <figcaption class="plano-estado" id="plano-estado"></figcaption>
+</figure></div>
+
+<script>
+(() => {
+  const demo = document.querySelector('.plano-demo');
+  const canvas = demo.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const status = demo.querySelector('figcaption');
+  const labels = demo.querySelectorAll('.plano-rotulo');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const beats = [
+    {ms: 1500, chapter: 0, zoom: 1, caption: 'Vista del barrio'},
+    {ms: 2400, chapter: 0, zoom: 1.52, caption: 'Parcelas seleccionadas'},
+    {ms: 1800, chapter: 1, zoom: 1.52, phase: 1, caption: 'Suelo habilitado'},
+    {ms: 1900, chapter: 1, zoom: 1.52, phase: 2, caption: 'Obras en curso'},
+    {ms: 2100, chapter: 1, zoom: 1.52, phase: 3, caption: 'Viviendas terminadas'},
+    {ms: 3800, chapter: 2, zoom: 1.31, phase: 3, caption: 'El mismo ámbito con y sin la medida'}
+  ];
+  let beat = 0, elapsed = 0, frame = 0, lastTime = null;
+  let playing = !reduced.matches, split = 50;
+
+  function box(x,y,w,h,fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x,y,w,h);
+  }
+  function edge(x,y,w,h,color,width = 2) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.strokeRect(x,y,w,h);
+  }
+  function map(zoom, phase, progress, focused) {
+    box(0,0,1000,500,'#182e4b');
+    ctx.save();
+    ctx.translate(500,250);
+    ctx.scale(zoom,zoom);
+    ctx.translate(-500,-250);
+    for (let row=0; row<5; row++) {
+      for (let col=0; col<8; col++) {
+        const x=27+col*119, y=29+row*91;
+        const target=row>=1 && row<=3 && col>=3 && col<=4;
+        const visible=target && progress >= (row-1)*.07+(col-3)*.035;
+        box(x,y,101,70,'#223b5b');
+        if (target) edge(x+5,y+5,91,60,'#64809d',1);
+        if (target && phase<3) {
+          if (visible && phase) {
+            edge(x+5,y+5,91,60,phase===1?'#249b91':'#d39a31',2);
+            if (phase===2) {
+              ctx.strokeStyle='#d39a31';
+              ctx.lineWidth=2;
+              for (let d=0;d<73;d+=12) {
+                ctx.beginPath(); ctx.moveTo(x+12+d,y+56);
+                ctx.lineTo(x+Math.min(89,26+d),y+17); ctx.stroke();
+              }
+            }
+          }
+          continue;
+        }
+        const h=21+(col+row)%3*7, w=45+(col*2+row)%4*8;
+        const fill=visible && phase===3?'#249b91':'#3c5779';
+        if (target && !visible) continue;
+        box(x+13,y+11,w,h,fill);
+        box(x+18,y+16,w-10,3,target?'#a6dfd7':'#627e9e');
+        box(x+26,y+11+h-8,8,8,'#182e4b');
+        if (!target && (row+col)%3===0) box(x+72,y+43,17,13,'#365a68');
+      }
+    }
+    if (focused && phase===0) edge(373,112,250,275,'#d39a31',3);
+    ctx.restore();
+  }
+  function draw() {
+    const current=beats[beat];
+    const progress=Math.min(1,elapsed/Math.min(current.ms,850));
+    const ease=1-Math.pow(1-progress,3);
+    const previous=beats[Math.max(0,beat-1)].zoom;
+    const zoom=previous+(current.zoom-previous)*ease;
+    if (current.chapter!==2) {
+      map(zoom,current.phase||0,progress,beat===1);
+      return;
+    }
+    map(zoom,0,1,false);
+    const x=10*split;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0,0,x,500); ctx.clip();
+    map(zoom,3,1,false);
+    ctx.restore();
+    box(x-2,0,4,500,'#d39a31');
+  }
+  const setup = document.getElementById('setup');
+  function controls() {
+    status.textContent = beats[beat].caption;
+    labels.forEach(label => label.hidden = beats[beat].chapter !== 2);
+  }
+  function tick(now) {
+    frame = 0;
+    if (!playing) return;
+    if (lastTime !== null) elapsed += Math.min(now - lastTime, 50);
+    lastTime = now;
+    if (elapsed >= beats[beat].ms) {
+      elapsed -= beats[beat].ms;
+      beat = (beat + 1) % beats.length;
+      controls();
+    }
+    if (beats[beat].chapter === 2) split = 25 + 40 * Math.min(elapsed / 1600, 1);
+    draw();
+    if (playing) frame = requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function showStill() {
+    stop();
+    beat = beats.length - 1;
+    elapsed = beats[beat].ms;
+    split = 50;
+    controls();
+    draw();
+  }
+  function start() {
+    if (reduced.matches) { showStill(); return; }
+    stop();
+    beat = 0;
+    elapsed = 0;
+    lastTime = null;
+    playing = true;
+    controls();
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  reduced.addEventListener('change', () => { if (!setup.hidden) start(); });
+  new MutationObserver(() => { if (setup.hidden) stop(); else if (!playing && !reduced.matches) start(); })
+    .observe(setup, {attributes:true, attributeFilter:['hidden']});
+  start();
+})();
+</script>
+<section class="plano-lectura">
+<div class="plano-textos"><aside class="how-to-play"><strong>Cómo jugar</strong><ul><li>Gobierna la vivienda de <strong>España desde enero de 2027</strong> durante los años que elijas.</li><li>Cada turno dura <strong>3 meses</strong>. Puedes preparar <strong>hasta 5 medidas</strong> o avanzar sin ninguna.</li><li>Elige cuánto aplicar y <strong>cómo pagarlo</strong> con impuestos o recortes de otras partidas.</li><li>Sigue los <strong>precios, anuncios y felicidad</strong> para comprobar las consecuencias.</li><li>Busca <strong>mejorar el acceso a la vivienda</strong>. Los resultados llevan tiempo y las decisiones tienen costes.</li></ul></aside><div class="disclaimer"><strong>IMPORTANTE</strong><p>El objetivo de este juego <b>no es dar una batería de soluciones perfectas que arreglen el drama del alquiler en España</b>. Es hacer pedagogía, introducir algunas soluciones a los jugadores y, sobre todo, <b>demostrar que no hay una solución rápida y sin coste para el problema</b>.</p><p><u>Cualquier solución pasa por establecer un plan a largo plazo que, sin duda, tendrá costes, ya sean económicos o políticos.</u></p><p>Es un problema estructural que necesita cambios estructurales.</p><p>Los datos y efectos del juego son simplificaciones que combinan desde un mando único competencias nacionales, autonómicas y locales.</p></div></div>
+</section>
 <details class="development-roadmap"><summary>Roadmap de desarrollo</summary><div class="roadmap-infographic" role="list"><article class="roadmap-stage is-current" role="listitem"><span class="roadmap-marker">α</span><small>AHORA</small><strong>Alpha</strong><p>Verificar las dinámicas básicas y sus relaciones.</p></article><article class="roadmap-stage" role="listitem"><span class="roadmap-marker">β</span><small>SIGUIENTE</small><strong>Beta</strong><p>Completar funciones y ampliar la diversidad de medidas.</p></article><article class="roadmap-stage" role="listitem"><span class="roadmap-marker">1</span><small>JUEGO COMPLETO</small><strong>v1.0</strong><p>Equilibrio revisado y partida funcional de principio a fin.</p></article><article class="roadmap-stage" role="listitem"><span class="roadmap-marker">2</span><small>SIMULACIÓN</small><strong>v2.0</strong><p>Más animación, interfaz gamificada y sucesos inesperados.</p></article><article class="roadmap-stage" role="listitem"><span class="roadmap-marker">3</span><small>POLÍTICA</small><strong>v3.0</strong><p>Elecciones cada cuatro años y aprobación electoral.</p></article></div><small>Este roadmap está sujeto a cambios.</small></details>
 </section>
 <section class="shell game" id="game" hidden>
@@ -64,4 +237,4 @@
 
 
 
-<script src="assets/simulator/supabase-config.js?v=tourism2"></script><script src="assets/simulator/decision-tracking.js?v=remote-1"></script><script src="assets/simulator/remote-client.js?v=static-ui-7"></script><script src="assets/simulator/mobile-measure-picker.js?v=6"></script></body></html>
+<script src="assets/simulator/supabase-config.js?v=tourism2"></script><script src="assets/simulator/decision-tracking.js?v=remote-1"></script><script src="assets/simulator/remote-client.js?v=static-ui-8"></script><script src="assets/simulator/mobile-measure-picker.js?v=6"></script></body></html>

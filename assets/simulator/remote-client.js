@@ -39,6 +39,15 @@ function patch(view){
  const keep=[...document.querySelectorAll('.tracking-preference,.bug-report-link')];keep.forEach(el=>el.remove());
  for(const [id,html] of Object.entries(view.fragments)){
   const old=document.getElementById(id),t=document.createElement('template');t.innerHTML=html;const next=t.content.firstElementChild;if(!next)continue;
+  if(id==='setup'&&old?.querySelector('.plano-demo')){
+   // Keep the live canvas and refresh only the controls owned by the server.
+   const years=next.querySelector('#years');
+   const start=next.querySelector('#start');
+   if(years)old.querySelector('#years').replaceChildren(...years.childNodes);
+   if(start)old.querySelector('#start').replaceWith(start);
+   if(old.hidden!==next.hidden)old.hidden=next.hidden;
+   continue;
+  }
   const isDialog=next.tagName==='DIALOG',open=isDialog&&next.hasAttribute('open');if(isDialog)next.removeAttribute('open');
   if(old?.open&&isDialog)old.close();if(old)old.replaceWith(next);else document.body.append(next);
   if(open&&!(id==='policy-workspace'&&!policyWanted)&&!(id==='turn-report'&&reportDismissed===view.turn)){next.showModal();next.scrollTop=dialogScroll.get(id)||0;}
