@@ -2,7 +2,6 @@
   const setup = document.getElementById('setup');
   const canvas = document.getElementById('plano-barrio');
   const caption = document.getElementById('plano-medida');
-  const viewport = canvas.parentElement;
   const context = canvas.getContext('2d');
   if (!context) return;
 
@@ -24,10 +23,7 @@
   const at = (row, col) => parcels[row * 8 + col];
   const site = [at(1,3), at(1,4), at(2,3), at(2,4), at(3,3), at(3,4)];
   const scattered = [at(1,2), at(1,4), at(2,5), at(3,2), at(3,4)];
-  const titleHold = 1400;
-  const titleTravel = 480;
-  const sceneDuration = 6900;
-  const duration = titleHold + titleTravel + sceneDuration;
+  const duration = 6900;
   const stillTime = 5000;
   const clamp = value => Math.max(0, Math.min(1, value));
   const easing = value => clamp(value) ** 2 * (3 - 2 * clamp(value));
@@ -263,19 +259,16 @@
       current = index;
       caption.textContent = scene.title;
     }
-    const opening = reduced.matches ? 0 : 1 - progress(ms, titleHold, titleTravel);
-    viewport.style.setProperty('--plano-apertura', opening);
-    const sceneTime = reduced.matches ? ms : Math.max(0, ms - titleHold - titleTravel);
     box(0, 0, 1000, 500, colors.background);
     context.save();
-    const zoom = 1 + .26 * progress(sceneTime, 380, 1100);
+    const zoom = 1 + .26 * progress(ms, 380, 1100);
     context.translate(500, 250);
     context.scale(zoom, zoom);
     context.translate(-500, -250);
-    scene.draw(sceneTime);
+    scene.draw(ms);
     context.restore();
 
-    const fade = reduced.matches ? 0 : Math.max((sceneTime - sceneDuration + 300) / 300, 0);
+    const fade = reduced.matches ? 0 : Math.max((ms - duration + 300) / 300, 0);
     if (fade > 0) {
       context.globalAlpha = clamp(fade);
       box(0, 0, 1000, 500, colors.background);

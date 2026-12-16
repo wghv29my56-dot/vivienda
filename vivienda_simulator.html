@@ -33,10 +33,10 @@
 .plano-entrada .session-note{text-align:left;margin:8px 0 0}
 .plano-entrada .turn-help{margin:9px 0 0}
 .plano-demo{min-width:0;margin:0;display:grid;grid-template-rows:minmax(0,1fr);border-left:1px solid #57718f;padding-left:23px}
-.plano-vista{--plano-apertura:0;--plano-cabecera:60px;position:relative;overflow:hidden;background:#182e4b;min-height:clamp(230px,26vw,340px)}
-.plano-vista canvas{position:absolute;bottom:0;left:0;display:block;width:100%;height:calc(100% - var(--plano-cabecera));object-fit:cover;clip-path:inset(calc(100% * var(--plano-apertura)) 0 0)}
-.plano-medida{position:absolute;top:0;left:0;right:0;height:calc(var(--plano-cabecera) + (100% - var(--plano-cabecera)) * var(--plano-apertura));display:flex;align-items:center;margin:0;padding:8px 16px;background:#1d3556;color:#fff;border-bottom:1px solid #57718f;font:700 clamp(16px,1.75vw,22px)/1.12 Georgia,serif}
-.plano-medida span{display:block;width:100%;text-align:center;font-size:calc(1em * (1 + .22 * var(--plano-apertura)))}
+.plano-vista{--plano-cabecera:60px;position:relative;overflow:hidden;background:#182e4b;min-height:clamp(230px,26vw,340px)}
+.plano-vista canvas{position:absolute;bottom:0;left:0;display:block;width:100%;height:calc(100% - var(--plano-cabecera));object-fit:cover}
+.plano-medida{position:absolute;top:0;left:0;right:0;height:var(--plano-cabecera);display:flex;align-items:center;margin:0;padding:8px 16px;background:#1d3556;color:#fff;border-bottom:1px solid #57718f;font:700 clamp(16px,1.75vw,22px)/1.12 Georgia,serif}
+.plano-medida span{display:block;width:100%;text-align:center}
 .plano-lectura{margin:28px 0}
 .plano-lectura .how-to-play,.plano-lectura .disclaimer{margin:0;padding:20px;border:0;border-radius:0;color:#1d3556;background:transparent}
 .plano-lectura .how-to-play > strong,.plano-lectura .disclaimer > strong{display:block;font:700 22px/1.15 Georgia,serif;text-transform:none;letter-spacing:0;margin:0 0 14px;color:#1d3556}
@@ -59,7 +59,7 @@
   </div>
 </figure></div>
 
-<script src="assets/simulator/plano-portada.js?v=rotulo-apertura-1"></script>
+<script src="assets/simulator/plano-portada.js?v=rotulo-fijo-1"></script>
 <section class="plano-lectura">
 <div class="plano-textos"><aside class="how-to-play"><strong>Cómo jugar</strong><ul><li>Gobierna la vivienda de <strong>España desde enero de 2027</strong> durante los años que elijas.</li><li>Cada turno dura <strong>3 meses</strong>. Puedes preparar <strong>hasta 5 medidas</strong> o avanzar sin ninguna.</li><li>Elige cuánto aplicar y <strong>cómo pagarlo</strong> con impuestos o recortes de otras partidas.</li><li>Sigue los <strong>precios, anuncios y felicidad</strong> para comprobar las consecuencias.</li><li>Busca <strong>mejorar el acceso a la vivienda</strong>. Los resultados llevan tiempo y las decisiones tienen costes.</li></ul></aside><div class="disclaimer"><strong>IMPORTANTE</strong><p>El objetivo de este juego <b>no es dar una batería de soluciones perfectas que arreglen el drama del alquiler en España</b>. Es hacer pedagogía, introducir algunas soluciones a los jugadores y, sobre todo, <b>demostrar que no hay una solución rápida y sin coste para el problema</b>.</p><p><u>Cualquier solución pasa por establecer un plan a largo plazo que, sin duda, tendrá costes, ya sean económicos o políticos.</u></p><p>Es un problema estructural que necesita cambios estructurales.</p><p>Los datos y efectos del juego son simplificaciones que combinan desde un mando único competencias nacionales, autonómicas y locales.</p></div></div>
 </section>
