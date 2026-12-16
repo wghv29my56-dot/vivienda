@@ -1,5 +1,5 @@
 {
-  "label": "Alfa 0.14",
+  "label": "Alfa 0.15",
   "release_date": "2026-12-16",
   "model_version": "0.13.0-alpha.collective1.mean1.debt4.remote1.controls1.preview1.audit1.real2026.tourism2.distribution1.migration2",
   "engine_id": "js-national-v1",
@@ -21,6 +21,10 @@
     "simulator": "https://www.algohabraquehacer.com/vivienda_simulator.html"
   },
   "changes": [
+    "Revisión final por medida y segunda vista de efectos tras financiarla. Comentarios desde Turno y pie de portada unificado.",
+    "Portada ilustrada con 14 escenas de seis segundos y vista ampliada en móvil.",
+    "Animaciones de las 67 medidas adaptadas a escritorio y móvil.",
+    "Buscador móvil en la cabecera de decisiones y explicaciones del cronograma, Lidealisto y el mapa.",
     "Portada móvil con animación y accesos a Cómo jugar, Aviso importante y Roadmap.",
     "Navegación móvil de cuatro pestañas, cronograma fijo y tutorial adaptado.",
     "Calle de felicidad colectiva y mapas animados para los cuatro indicadores nacionales.",

@@ -105,17 +105,18 @@
   }
   document.addEventListener('simulator:render',bindDetail);
   bindDetail();
-  const title={intro:'La medida',config:'Configuración',impact:'Efectos previstos',pay:'Financiación',check:'Revisión'};
+  const title={intro:'La medida',config:'Configuración',impact:'Efectos previstos',pay:'Financiación',funded:'Efectos con financiación',check:'Revisión final'};
   let dialog, step='intro', active=false, measure='', steps=[];
   const observer=new MutationObserver(refresh);
   const opening=new MutationObserver(mount);
   function refresh(){
     if(!dialog?.open || !phone.matches || dialog.dataset.loading==='true')return;
     const free=get('funding-balance').textContent.trim()==='Sin gasto que financiar' && !get('policy-error').textContent.includes('Completa la financiación');
-    steps=Object.keys(title).filter(key=>key!=='pay'||!free);
+    steps=Object.keys(title).filter(key=>!free||!['pay','funded'].includes(key));
     if(!steps.includes(step))step='check';
     const index=steps.indexOf(step);
-    dialog.dataset.phase=step;
+    dialog.dataset.phase=step==='funded'?'impact':step;
+    dialog.toggleAttribute('data-funded',step==='funded');
     const progress=dialog.querySelector('.pg-progress');
     progress.querySelector('strong').textContent=title[step];
     progress.querySelector('span').textContent=(index+1)+' de '+steps.length;
@@ -124,7 +125,7 @@
     line.style.setProperty('--distance',index*100/(steps.length-1)+'%');
     [...line.children].forEach((el,i)=>el.className=i===index?'here':i<index?'done':'');
     const next=dialog.querySelector('.pg-forward');
-    next.disabled=step==='pay'&&get('confirm-policy').disabled;
+    next.disabled=['pay','funded'].includes(step)&&get('confirm-policy').disabled;
     dialog.querySelector('.pg-back').textContent=index?'← Atrás':'Cancelar';
     if(step==='check'){
       review();
@@ -162,6 +163,11 @@
     for(const button of dialog.querySelectorAll('.decision-config :is([data-policy-enabled],[data-tax-carrier])[aria-pressed=true]')){
       if(!button.closest('[hidden]'))entry(settings,button.hasAttribute('data-tax-carrier')?'Impuesto':'Restricción',button.textContent);
     }
+    const costs=dialog.querySelectorAll('.cost-grid>div');
+    for(const cost of costs){
+      const amount=cost.querySelector('strong')?.textContent;
+      if(amount&&!cost.hidden)entry(settings,cost.querySelector('small')?.textContent||'Coste',amount);
+    }
     const market=add(box,'div','');
     market.className='pg-outcome';
     for(const [i,card] of [...dialog.querySelectorAll('.policy-price-card')].entries()){
@@ -169,7 +175,9 @@
       cell.className=i?'sale-card':'rent-card';
       add(cell,'span',i?'Venta · 80 m²':'Alquiler · 80 m²');
       add(cell,'strong',card.querySelector('.policy-listing-price').textContent);
-      add(cell,'small',card.querySelector('.policy-listing-delta').textContent);
+      add(cell,'small',card.querySelector('.policy-listing-delta').textContent.replace(' con esta decisión',''));
+      const ads=dialog.querySelectorAll('.policy-listing-ads')[i];
+      if(ads)add(cell,'small',ads.textContent.trim());
     }
     const sources=get('funding-summary');
     if(sources.children.length){
@@ -180,9 +188,37 @@
         else add(funding,'p',source.textContent);
       }
     }
+    const results=section('Efectos previstos',steps.includes('funded')?'funded':'impact');
+    results.querySelector('button').textContent='Ver detalle';
+    for(const indicator of dialog.querySelectorAll('.policy-macro-card')){
+      const label=indicator.querySelector('.policy-macro-heading span:last-of-type')?.textContent;
+      const delta=indicator.querySelector('.policy-macro-delta')?.firstChild?.textContent;
+      if(label&&delta)entry(results,label,delta.replace(' con esta decisión','').trim());
+    }
+    const groups=[...dialog.querySelectorAll('#happiness-preview .impact-chip')].map(chip=>({
+      name:chip.querySelector('span')?.textContent,
+      value:chip.querySelector('strong')?.textContent
+    })).filter(g=>g.name&&g.value);
+    const number=g=>parseFloat(g.value.replace('−','-').replace(',','.'));
+    groups.sort((a,b)=>number(b)-number(a));
+    const changes=[groups[0],groups.at(-1)].filter((g,i)=>g&&(i?number(g)<0:number(g)>0));
+    if(changes.length){
+      const extremes=add(box,'aside','');
+      extremes.className='pg-extremes';
+      for(const group of changes){
+        const up=number(group)>0;
+        const item=add(extremes,'div','');
+        item.className=up?'gain':'loss';
+        add(item,'small',up?'Mayor mejora':'Mayor caída');
+        add(item,'span',group.name);
+        add(item,'strong',group.value+' puntos');
+      }
+    }
     const note=add(box,'details','');
     add(note,'summary','Plazos y condiciones');
     add(note,'p',get('maintenance').textContent);
+    add(note,'p',get('cost-basis').textContent);
+    for(const effect of dialog.querySelectorAll('.decision-flow .effect'))add(note,'p',effect.innerText||effect.textContent);
   }
   function go(to){
     if(!active||!steps.includes(to))return;

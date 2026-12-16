@@ -1,8 +1,6 @@
 .measure-motion {
   margin: 20px 0 0;
-  background: #f4f6f9;
-  border-top: 1px solid #c5d2df;
-  border-bottom: 1px solid #c5d2df;
+  background: transparent;
 }
 
 .measure-motion canvas {
@@ -27,29 +25,51 @@
   .mobile-measure-motion {
     display: block;
     margin: 8px 0;
-    background: #f4f6f9;
-    border-block: 1px solid #d5dfe9;
+    background: transparent;
+    border-block: 1px solid #e6eaee;
   }
   .mobile-measure-motion svg { display: block; width: 100%; height: auto; max-height: 74px; }
   .mobile-measure-motion figcaption {
     padding: 0 7px 7px;
     color: #1d3556;
-    font-size: 11px;
+    font: 700 14px Georgia, serif;
     line-height: 1.3;
     text-align: center;
   }
-  .micro-base { fill: #dce6ef; }
+  .mobile-measure-motion svg { stroke-linejoin: round; stroke-linecap: round; }
+  .micro-base { fill: #e6ecf1; }
+  .micro-art { stroke: #1d3556; stroke-width: 1; }
+  .micro-ink { fill: #1d3556; }
+  .micro-detail { fill: none; stroke: #1d3556; stroke-width: 1; }
+  .micro-shadow { fill: #dce4e7; stroke: none; }
+  .micro-shade { fill: #1d355636; }
+  .micro-peach { fill: #f4b58a; }
+  .micro-sky { fill: #abc9df; }
+  .micro-lilac { fill: #c7bde4; }
+  .micro-coral { fill: #f39e82; }
+  .micro-sand { fill: #ffda85; stroke: #1d3556; }
+  .micro-mint { fill: #64cbb4; stroke: #1d3556; }
+  .micro-paper { fill: #fff7e5; stroke: #1d3556; }
+  .micro-roof { fill: #df7954; }
+  .micro-lit { fill: #fff1a7; }
+  .micro-glass { fill: #effaff; }
+  .micro-lot { fill: #f6efe0; }
+  .micro-leaf { fill: #509981; }
+  .micro-bud { fill: #96cca1; stroke: none; }
+  .micro-grid,.micro-ticks,.micro-track { fill:none; stroke:#e3e9ee; }
+  .micro-ticks { stroke: #ffffffab; }
+  .micro-track { stroke: #fff; stroke-width: 5; }
   .micro-dim { fill: #aabed1; }
   .micro-faint { fill: #e9eff5; }
-  .micro-accent { fill: #198479; }
-  .micro-gold { fill: #c18b3b; }
+  .micro-accent { fill: #107b70; }
+  .micro-gold { fill: #cc841e; }
   .micro-thin, .micro-limit, .micro-trace, .micro-trace-gold, .micro-frame, .micro-gold-frame {
     fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   }
   .micro-thin { stroke: #879db3; }
-  .micro-limit, .micro-gold-frame, .micro-trace-gold { stroke: #a0681c; }
+  .micro-limit, .micro-gold-frame, .micro-trace-gold { stroke: #b26a12; }
   .micro-limit { stroke-dasharray: 6 6; }
-  .micro-frame, .micro-trace { stroke: #198479; }
+  .micro-frame, .micro-trace { stroke: #107b70; }
   .micro-grow, .micro-rise { transform-box: fill-box; }
   .micro-grow { transform-origin: left center; }
   .micro-rise { transform-origin: center bottom; }
@@ -62,14 +82,14 @@
   .is-playing .micro-rise { animation: micro-rise 4.8s ease-in-out var(--micro-delay,0ms) infinite; }
   .is-playing .micro-move { animation: micro-move 4.8s ease-in-out infinite; }
   .is-playing .micro-tilt, .is-playing .micro-tilt-reverse { transform-origin: 90px 28px; animation: micro-tilt 4.8s ease-in-out infinite; }
-  .micro-tilt-reverse { --micro-angle: 13deg; }
+  .micro-tilt-reverse { --micro-angle: 11deg; }
   body:has(dialog[open]) .mobile-measure-motion svg * { animation-play-state: paused; }
   @keyframes micro-trace { 0%,8%{stroke-dasharray:100;stroke-dashoffset:100} 42%,100%{stroke-dasharray:100;stroke-dashoffset:0} }
   @keyframes micro-appear { 0%,12%{opacity:0} 38%,100%{opacity:1} }
   @keyframes micro-grow { 0%,10%{transform:scaleX(.2)} 44%,100%{transform:scaleX(1)} }
   @keyframes micro-rise { 0%,10%{transform:scaleY(.08)} 45%,100%{transform:scaleY(1)} }
   @keyframes micro-move { 0%,10%{transform:translate(0,0)} 55%,100%{transform:translate(var(--micro-x),var(--micro-y))} }
-  @keyframes micro-tilt { 0%,10%{transform:rotate(var(--micro-angle,-13deg))} 49%,100%{transform:rotate(0)} }
+  @keyframes micro-tilt { 0%,10%{transform:rotate(var(--micro-angle,-11deg))} 49%,100%{transform:rotate(0)} }
 }
 
 @media (max-width: 720px) {

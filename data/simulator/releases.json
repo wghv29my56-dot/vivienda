@@ -1,7 +1,31 @@
 {
-  "current": "0.12.0-alpha",
-  "label": "Alfa 0.12",
+  "current": "0.15.0-alpha",
+  "label": "Alfa 0.15",
   "releases": [
+    {
+      "version": "0.15.0-alpha",
+      "label": "Alfa 0.15",
+      "date": "2026-12-16",
+      "changes": [
+        "Revisión final por medida y segunda vista de efectos tras financiarla. Comentarios desde Turno y pie de portada unificado.",
+        "Portada ilustrada con 14 escenas de seis segundos y vista ampliada en móvil.",
+        "Animaciones de las 67 medidas adaptadas a escritorio y móvil.",
+        "Buscador móvil en la cabecera de decisiones y explicaciones del cronograma, Lidealisto y el mapa."
+      ]
+    },
+    {
+      "version": "0.14.0-alpha",
+      "label": "Alfa 0.14",
+      "date": "2026-12-16",
+      "changes": [
+        "Portada móvil con animación y accesos a Cómo jugar, Aviso importante y Roadmap.",
+        "Navegación móvil de cuatro pestañas, cronograma fijo y tutorial adaptado.",
+        "Calle de felicidad colectiva y mapas animados para los cuatro indicadores nacionales.",
+        "Lidealisto con maqueta en Datos y balanzas en los desplegables de Medidas y Turno.",
+        "Gráfico de evolución con selección de variables y editor móvil de medidas por pasos.",
+        "Ilustraciones animadas para las 67 medidas y descripciones con conceptos clave destacados."
+      ]
+    },
     {
       "version": "0.12.0-alpha",
       "label": "Alfa 0.12",
@@ -19,6 +43,6 @@
     }
   ],
   "history_note": "El registro de versiones comienza en Alfa 0.12. Las iteraciones anteriores no disponen de un historial numerado validado.",
-  "model_version": "0.12.0-alpha.collective1",
-  "public_release_date": "2026-10-05"
+  "model_version": "0.13.0-alpha.collective1.mean1.debt4.remote1.controls1.preview1.audit1.real2026.tourism2.distribution1.migration2",
+  "public_release_date": "2026-12-16"
 }

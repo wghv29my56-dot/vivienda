@@ -68,7 +68,7 @@
   shell.hidden = true;
   shell.innerHTML = `
     <div class="pg-top">
-      <div class="pg-time"><img src="assets/brand/vivienda-thinktank-logo-final.png" alt="Vivienda Thinktank"><strong></strong><span role="img"></span></div>
+      <button type="button" class="pg-time" aria-haspopup="dialog"><img src="assets/brand/vivienda-thinktank-logo-final.png" alt=""><strong></strong><span aria-hidden="true"></span></button>
       <div class="pg-dock">
         <button aria-controls="pg-detail" aria-expanded="false" data-panel="groups">Felicidad<span class="pg-dots"></span></button>
         <button aria-controls="pg-detail" aria-expanded="false" data-panel="market"></button>
@@ -107,13 +107,33 @@
   const help=document.createElement('dialog');
   help.className='street-help';
   help.setAttribute('aria-labelledby','street-help-title');
-  help.innerHTML=`<h2 id="street-help-title">Cómo leer la calle</h2>
-    <p>Cada edificio representa a un colectivo. Cuanto más alto es el tejado, mayor es su felicidad, de 0 a 100.</p>
-    <p>La <strong>línea roja</strong> marca la felicidad colectiva que ves en la barra superior. Si un tejado queda por debajo, ese grupo está menos satisfecho que el conjunto.</p>
-    <p>Toca el nombre de un colectivo para saber más.</p>
-    <form method="dialog"><button class="primary">Entendido</button></form>`;
+  help.innerHTML='<h2 id="street-help-title"></h2><div class="pg-help-copy"></div><form method="dialog"><button class="primary" value="dismiss">Entendido</button><button class="quiet pg-help-reset" value="reset" hidden>Volver a la vista conjunta</button></form>';
   document.body.append(help);
-  scene.onclick=()=>help.showModal();
+  const helpCopy=help.querySelector('.pg-help-copy');
+  const helpReset=help.querySelector('.pg-help-reset');
+  let resetHelpView;
+  function explain(title,paragraphs,reset){
+    help.querySelector('h2').textContent=title;
+    helpCopy.replaceChildren();
+    paragraphs.forEach(paragraph=>item(helpCopy,'p',paragraph));
+    resetHelpView=reset;
+    helpReset.hidden=!reset;
+    help.returnValue='';
+    help.showModal();
+  }
+  help.addEventListener('close',()=>{
+    if(help.returnValue==='reset')resetHelpView?.();
+  });
+  scene.onclick=()=>explain('Cómo leer la calle',[
+    'Cada edificio representa a un colectivo. Cuanto más alto es el tejado, mayor es su felicidad, de 0 a 100.',
+    'La línea roja marca la felicidad colectiva. Si un tejado queda por debajo, ese grupo está menos satisfecho que el conjunto.',
+    'Toca el nombre de un colectivo para saber más.'
+  ]);
+  const time=top.querySelector('.pg-time');
+  time.onclick=()=>explain('Cronograma',[
+    'Cada punto es un turno de tres meses. T1 va de enero a marzo, T2 de abril a junio, T3 de julio a septiembre y T4 de octubre a diciembre.',
+    'El punto blanco marca el trimestre actual. Los verdes son los que ya has jugado y los grises son los que quedan.'
+  ]);
   let residents=[],average=0;
   const shortNames={'Compradores residentes':'Compradoras residentes','Compradores no residentes':'Compradoras no residentes'};
   function showStreet(groups,total){
@@ -229,11 +249,16 @@
     const sources=[...box.querySelectorAll('.pg-source')];
     function paint(){
       land.innerHTML=draw();
-      land.disabled=selected<0;
-      land.setAttribute('aria-label',selected<0?'Mapa conjunto de España':names[selected]+' · '+(level(selected)>7?'Fuera de escala':'Nivel '+level(selected)+' de 7')+'. Volver a la vista conjunta');
+      const label=selected<0?'Mapa conjunto de España':names[selected]+' · '+(level(selected)>7?'Fuera de escala':'Nivel '+level(selected)+' de 7');
+      land.setAttribute('aria-label',label+'. Cómo leer el mapa');
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',selected===i));
     }
-    land.onclick=()=>{selected=-1;paint()};
+    land.setAttribute('aria-haspopup','dialog');
+    land.onclick=()=>explain('Cómo leer el mapa',[
+      'Las fábricas y monedas representan el PIB, las personas la población, las cámaras el turismo y las casas con caja de llaves los pisos turísticos. Los iconos son ilustrativos.',
+      'Toca una cifra para ver su mapa. Cuanto más alta está la marea, mayor es el nivel del indicador en su escala de siete tramos. El signo + indica que ha superado esa escala.',
+      'La flecha indica si la cifra subió, bajó o apenas cambió desde el trimestre anterior.'
+    ],selected<0?undefined:()=>{selected=-1;paint()});
     buttons.forEach((b,i)=>b.onclick=()=>{selected=selected===i?-1:i;paint()});
     const number=s=>Number(s.replace(/[^0-9,−-]/g,'').replace('−','-').replace(',','.'));
     let previous='';
@@ -297,7 +322,18 @@
     const board=document.createElement('section');
     board.className='pg-portal'+(compact?' pg-scales':'');
     board.setAttribute('aria-label','Mercado de vivienda en Lidealisto');
-    board.append(column.querySelector('.listings-card .lidealisto-logo').cloneNode(true));
+    const masthead=item(board,'div','');
+    masthead.className='pg-portal-header';
+    masthead.append(column.querySelector('.listings-card .lidealisto-logo').cloneNode(true));
+    const guideButton=item(masthead,'button','');
+    guideButton.type='button';
+    guideButton.setAttribute('aria-label','Cómo leer Lidealisto');
+    guideButton.setAttribute('aria-haspopup','dialog');
+    guideButton.onclick=()=>explain('Cómo leer Lidealisto',[
+      'La balanza compara viviendas anunciadas y hogares que buscan vivienda. Si cae el lado dorado, hay más hogares buscando que anuncios.',
+      ...(compact?[]:['La cola dibuja aproximadamente cuántos hogares compiten por un anuncio. Cuanto más apretada, más demanda hay.']),
+      'La línea pequeña muestra cómo ha evolucionado el precio. Junto al precio ves el cambio trimestral. Bajo los anuncios ves cuánto han cambiado desde el inicio.'
+    ]);
     function help(parent,trigger){
       const b=item(parent,'button','?');
       b.type='button';
@@ -518,10 +554,9 @@
       navigate('stats');
       positions.stats=0;
     }
-    const time = top.querySelector('.pg-time');
     time.querySelector('strong').textContent=text('game-subtitle').replace('Trimestre ','T').replace(' · ',' ');
     const timeline = time.querySelector('span');
-    timeline.setAttribute('aria-label',turn+' de '+total+' trimestres completados');
+    time.setAttribute('aria-label',time.querySelector('strong').textContent+'. '+turn+' de '+total+' trimestres completados. Cómo leer el cronograma');
     if (timeline.childElementCount!==total) {
       timeline.replaceChildren();
       timeline.style.setProperty('--quarters',total<=20?total:20);
@@ -542,8 +577,8 @@
     const button=e.target.closest('[data-panel]');
     if (button) expand(panel===button.dataset.panel?'':button.dataset.panel);
   });
-  document.addEventListener('click',e=>{if(panel&&!dock.contains(e.target))expand('');},true);
-  document.addEventListener('keydown',e=>{if(panel&&e.key==='Escape')expand('');});
+  document.addEventListener('click',e=>{if(panel&&!dock.contains(e.target)&&!help.contains(e.target)&&!time.contains(e.target))expand('');},true);
+  document.addEventListener('keydown',e=>{if(panel&&!help.open&&e.key==='Escape')expand('');});
   document.addEventListener('simulator:render',sync);
   phone.addEventListener('change',sync);
   window.SIM_PHONE = {navigate};

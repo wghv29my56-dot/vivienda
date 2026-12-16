@@ -1,7 +1,16 @@
 (function(){
 'use strict';
 const button=document.createElement('button');button.type='button';button.className='bug-report-link';button.textContent='Enviar comentario';
-document.getElementById('game').append(button);
+const game=document.getElementById('game');
+game.append(button);
+function placeComment(){
+ const tracking=document.querySelector('#game .tracking-preference');
+ if(tracking&&tracking.nextElementSibling!==button)tracking.after(button);
+}
+placeComment();
+window.SIM_MODEL_READY?.then(placeComment);
+document.addEventListener('simulator:render',placeComment);
+document.addEventListener('simulator:started',placeComment);
 const dialog=document.createElement('dialog');dialog.className='bug-report-dialog';dialog.setAttribute('aria-labelledby','bug-report-title');
 dialog.innerHTML='<form><h2 id="bug-report-title">Reportar error</h2><label for="bug-description">¿Qué ha fallado?</label><textarea id="bug-description" required minlength="10" maxlength="3000" rows="4" placeholder="Describe lo que ha pasado y lo que esperabas."></textarea><label for="bug-steps">¿Cómo podemos reproducirlo? (opcional)</label><textarea id="bug-steps" maxlength="1500" rows="3" placeholder="Por ejemplo, qué medida elegiste o qué botón pulsaste."></textarea><small>Se adjuntan la versión y el contexto de la partida. No incluyas datos personales.</small><p class="bug-report-status" role="status" aria-live="polite"></p><div class="bug-report-actions"><button type="button" class="quiet" id="bug-cancel">Cancelar</button><button type="submit" class="primary" id="bug-send">Enviar reporte</button></div></form>';
 document.body.append(dialog);

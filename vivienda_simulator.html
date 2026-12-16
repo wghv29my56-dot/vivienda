@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/shared-footer.css">
 <link rel="stylesheet" href="assets/simulator/tutorial.css?v=layout-4">
 <link rel="stylesheet" href="assets/simulator/bug-report.css?v=1">
-<link rel="stylesheet" href="assets/simulator/mobile-redesign.css?v=4">
+<link rel="stylesheet" href="assets/simulator/mobile-redesign.css?v=alpha-015">
 <style>
 .plano-entrada{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px;background:#1d3556;color:white;padding:clamp(20px,4vw,48px)}
 #setup.shell{max-width:1180px}
@@ -47,21 +47,29 @@
 .plano-textos .disclaimer{background:#eef1f6}
 @media(max-width:850px){.plano-entrada{grid-template-columns:1fr;gap:23px}.plano-demo{border-left:0;border-top:1px solid #57718f;padding:17px 0 0}}
 </style>
-<link rel="stylesheet" href="assets/simulator/motion-selector.css?v=alpha-014">
-<link rel="stylesheet" href="assets/simulator/mobile-game.css?v=17">
+<link rel="stylesheet" href="assets/simulator/motion-selector.css?v=alpha-015">
+<link rel="stylesheet" href="assets/simulator/mobile-game.css?v=alpha-015">
 <link rel="stylesheet" href="assets/simulator/remote-client.css?v=static-ui-3"></head>
 <body>
-<header><div class="shell"><a href="index.html" class="brand"><img src="assets/brand/vivienda-thinktank-logo-final.png" alt="">VIVIENDA <span style="font-weight:400">SIMULATOR</span></a><span id="sim-version" class="version-label">Alfa 0.14</span></div></header>
+<header><div class="shell"><a href="index.html" class="brand"><img src="assets/brand/vivienda-thinktank-logo-final.png" alt="">VIVIENDA <span style="font-weight:400">SIMULATOR</span></a><span id="sim-version" class="version-label">Alfa 0.15</span></div></header>
 <main>
 <section class="shell setup" id="setup">
 <div class="plano-entrada"><div><h1>Bienvenido a Vivienda Simulator.</h1><p class="intro">¿Eres capaz de solucionar el problema de la vivienda?</p><h2 class="section-title">¿Cuántos años quieres jugar?</h2><div class="years" id="years"></div><p class="turn-help">La partida comienza en enero de 2027.</p><button class="primary start-button" id="start">Empezar partida <span>→</span></button><p class="session-note">Juega la partida de una vez.</p></div><figure class="plano-demo">
   <div class="plano-vista">
     <canvas id="plano-barrio" width="1000" height="500" role="img" aria-label="Ilustración esquemática de medidas de vivienda en un barrio ficticio."></canvas>
-    <figcaption class="plano-medida"><span id="plano-medida">Movilización de suelo público</span></figcaption>
+    <figcaption class="plano-medida"><span id="plano-medida">Construcción de vivienda pública</span></figcaption>
   </div>
 </figure></div>
 
-<script src="assets/simulator/plano-portada.js?v=rotulo-fijo-1"></script>
+<style>
+#setup .plano-vista,#setup .plano-medida{background:var(--ink);color:#ffda85;border:0}
+#setup .plano-medida{padding:4px 8px 0}
+#setup .plano-vista canvas{object-fit:contain}
+#setup .plano-demo{border:0;padding:0}
+@media(min-width:851px){#setup .plano-demo{align-items:center}#setup .plano-vista{aspect-ratio:1.7;min-height:0;width:100%;--plano-cabecera:clamp(42px,4vw,54px)}}
+@media(min-width:721px) and (max-width:850px){#setup .plano-vista{aspect-ratio:1.7;width:100%}}
+</style>
+<script src="assets/simulator/plano-portada.js?v=alpha-015"></script>
 <nav id="pg-guide-links" aria-label="Guía del simulador"></nav>
 <section class="plano-lectura">
 <div class="plano-textos"><aside class="how-to-play"><strong>Cómo jugar</strong><ul><li>Gobierna la vivienda de <strong>España desde enero de 2027</strong> durante los años que elijas.</li><li>Cada turno dura <strong>3 meses</strong>. Puedes preparar <strong>hasta 5 medidas</strong> o avanzar sin ninguna.</li><li>Elige cuánto aplicar y <strong>cómo pagarlo</strong> con impuestos o recortes de otras partidas.</li><li>Sigue los <strong>precios, anuncios y felicidad</strong> para comprobar las consecuencias.</li><li>Busca <strong>mejorar el acceso a la vivienda</strong>. Los resultados llevan tiempo y las decisiones tienen costes.</li></ul></aside><div class="disclaimer"><strong>IMPORTANTE</strong><p>El objetivo de este juego <b>no es dar una batería de soluciones perfectas que arreglen el drama del alquiler en España</b>. Es hacer pedagogía, introducir algunas soluciones a los jugadores y, sobre todo, <b>demostrar que no hay una solución rápida y sin coste para el problema</b>.</p><p><u>Cualquier solución pasa por establecer un plan a largo plazo que, sin duda, tendrá costes, ya sean económicos o políticos.</u></p><p>Es un problema estructural que necesita cambios estructurales.</p><p>Los datos y efectos del juego son simplificaciones que combinan desde un mando único competencias nacionales, autonómicas y locales.</p></div></div>
@@ -106,13 +114,13 @@
 
 
 
-<script src="assets/simulator/mobile-game.js?v=13"></script>
-<script src="assets/simulator/mobile-steps.js?v=4"></script>
+<script src="assets/simulator/mobile-game.js?v=alpha-015"></script>
+<script src="assets/simulator/mobile-steps.js?v=alpha-015"></script>
 
 
-<script src="assets/simulator/motion-guiones.js?v=alpha-014"></script>
-<script src="assets/simulator/motion-escenas.js?v=alpha-014"></script>
-<script src="assets/simulator/motion-coreografias.js?v=alpha-014"></script>
-<script src="assets/simulator/motion-selector.js?v=alpha-014"></script>
-<script src="assets/simulator/motion-movil.js?v=alpha-014"></script>
-<script src="assets/simulator/supabase-config.js?v=tourism2"></script><script src="assets/simulator/decision-tracking.js?v=remote-1"></script><script src="assets/simulator/remote-client.js?v=static-ui-14"></script><script src="assets/simulator/mobile-measure-picker.js?v=6"></script></body></html>
+<script src="assets/simulator/motion-guiones.js?v=alpha-015"></script>
+<script src="assets/simulator/motion-escenas.js?v=alpha-015"></script>
+<script src="assets/simulator/motion-coreografias.js?v=alpha-015"></script>
+<script src="assets/simulator/motion-selector.js?v=alpha-015"></script>
+<script src="assets/simulator/motion-movil.js?v=alpha-015"></script>
+<script src="assets/simulator/supabase-config.js?v=tourism2"></script><script src="assets/simulator/decision-tracking.js?v=remote-1"></script><script src="assets/simulator/remote-client.js?v=static-ui-14-alpha-015"></script><script src="assets/simulator/mobile-measure-picker.js?v=alpha-015"></script></body></html>
