@@ -19,7 +19,8 @@
   body[data-game-page] .bottom-advance #advance-bottom{width:100%;background:#167566;min-height:52px}
   #phone-game:not([hidden]){display:block}
   #phone-game [hidden]{display:none!important}
-  #phone-game :where(nav,.pg-time,.pg-dock)>button{font:inherit;color:inherit;letter-spacing:normal;text-transform:none;box-shadow:none;margin:0}
+  #phone-game :where(nav,.pg-dock)>button,
+  #phone-game .pg-time{font:inherit;color:inherit;letter-spacing:normal;text-transform:none;box-shadow:none;margin:0}
   #phone-game nav,.pg-top{position:fixed;inset-inline:0;z-index:90;background:#fff;box-shadow:0 2px 12px #172f501a}
   #phone-game nav{bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 9px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #d5dfe6}
   #phone-game nav button{position:relative;display:grid;place-content:center;justify-items:center;gap:4px;background:white;border:1px solid #cbd6df;border-radius:10px;height:58px;font-size:12px;font-weight:700;padding:0}
