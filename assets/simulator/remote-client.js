@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id);
 function announceStarted(){startAnnouncementPending=false;window.scrollTo(0,0);document.dispatchEvent(new Event('simulator:started'));}
 function finishStarting(){
  const warning=$('mobile-warning');
- if(matchMedia('(max-width:620px)').matches&&!mobileWarningAccepted&&warning){startAnnouncementPending=true;if(!warning.open)warning.showModal();return;}
+ if(matchMedia('(max-width:720px)').matches&&!mobileWarningAccepted&&warning){startAnnouncementPending=true;if(!warning.open)warning.showModal();return;}
  announceStarted();
 }
 document.addEventListener('click',e=>{
@@ -29,6 +29,7 @@ function control(el){if(el.id)return {id:el.id};for(const attribute of ['data-so
 function uiState(){return {local:true,selected:selected??lastView.context.selected_index,policyOpen:policyWanted??!!$('policy-workspace').open,reportOpen:!!$('turn-report').open,debtOpen:!!document.querySelector('.debt-dialog[open]')};}
 function openEditorShell(){policyWanted=true;const el=$('policy-workspace');el.dataset.loading='true';$('policy-title').textContent=presentation.cards[selected].name;$('policy-help').dataset.info='measure:'+presentation.cards[selected].id;let text=el.querySelector('.local-editor-loading');if(!text){text=document.createElement('p');text.className='local-editor-loading';text.setAttribute('role','status');text.textContent='Calculando la previsualización…';el.querySelector('.workspace-head').after(text);}if(!el.open)el.showModal();}
 function patch(view){
+ const priorTurn=lastView?.turn;
  if(view.presentation){presentation=view.presentation;presentationStamp=view.presentation_stamp;try{sessionStorage.setItem(PRESENTATION_CACHE,JSON.stringify({stamp:presentationStamp,presentation}));}catch{}}
  if(selected===null||!presentation?.cards[selected])selected=view.context.selected_index;
  if(policyWanted===null)policyWanted=/\sopen(?:[\s=>])/.test(view.fragments['policy-workspace']);
@@ -38,6 +39,7 @@ function patch(view){
  const dialogScroll=new Map([...document.querySelectorAll('dialog[open]')].map(e=>[e.id,e.scrollTop]));
  const keep=[...document.querySelectorAll('.tracking-preference,.bug-report-link')];keep.forEach(el=>el.remove());
  for(const [id,html] of Object.entries(view.fragments)){
+  if(id==='mobile-warning')continue; // The mobile notice belongs to the current interface.
   const old=document.getElementById(id),t=document.createElement('template');t.innerHTML=html;const next=t.content.firstElementChild;if(!next)continue;
   if(id==='setup'&&old?.querySelector('.plano-demo')){
    // Keep the live canvas and refresh only the controls owned by the server.
@@ -60,7 +62,7 @@ function patch(view){
  for(const item of view.telemetry||[]){const fn=window.SIM_TRACKING?.[item.method];if(typeof fn==='function')fn(...item.args);}
  renderSelection();drawLocalChart();if(helpKey)showHelp(helpKey);
  document.dispatchEvent(new CustomEvent('simulator:render',{detail:view}));
- if(focus){document.getElementById(focus)?.focus({preventScroll:true});}window.scrollTo(0,scroll);
+ if(focus){document.getElementById(focus)?.focus({preventScroll:true});}window.scrollTo(0,document.body.dataset.gamePage && view.turn!==priorTurn ? 0 : scroll);
  if(view.openUrl){try{const url=new URL(view.openUrl,location.href);if(url.origin===location.origin)window.open(url.href,'_blank','noopener');}catch{}}
 }
 async function request(payload,retryRequest=false){
@@ -127,7 +129,7 @@ window.addEventListener('resize',drawLocalChart);
 window.SIM_MODEL_READY=(async()=>{
  const ok=await request(session?{op:'action',id:session.id,revision:session.revision,request_id:crypto.randomUUID(),action:{type:'sync'}}:{op:'create'});
  if(!ok)throw Error('No se pudo abrir la sesión.');
- for(const file of ['decision-layout.js','tutorial.js','bug-report.js'])await loadScript('assets/simulator/'+file+'?v='+(file==='tutorial.js'?'tutorial-mobile-1':'remote-1'));
+ for(const file of ['decision-layout.js','tutorial.js','bug-report.js'])await loadScript('assets/simulator/'+file+'?v='+(file==='tutorial.js'?'tutorial-mobile-8':'remote-1'));
  started=true;return window.SIM_MODEL_SOURCE;
 })();
 window.SIM_MODEL_READY.catch(()=>{});

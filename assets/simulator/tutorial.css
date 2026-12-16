@@ -4,3 +4,20 @@
 .tutorial-panel{box-sizing:border-box}
 .tutorial-panel[data-side=right]::before{left:-7px;top:var(--arrow-y,50%);transform:translateY(-50%) rotate(45deg)}
 .tutorial-panel[data-side=left]::before{left:auto;right:-7px;top:var(--arrow-y,50%);transform:translateY(-50%) rotate(45deg)}
+@media(max-width:720px){
+  .tutorial-panel{width:350px;padding:13px 15px;overflow:auto;overscroll-behavior:contain}
+  .tutorial-panel::before{display:none}
+  .tutorial-panel h2{margin:6px 0;font-size:17px}
+  .tutorial-panel p{font-size:13px;line-height:1.4;margin:0 0 12px}
+  .tutorial-panel .tutorial-actions{flex-wrap:nowrap}
+  .tutorial-panel .tutorial-actions button{min-height:40px;padding:7px 10px}
+  .tutorial-panel .tutorial-exit{position:absolute;top:0;right:12px;padding:12px 0;color:#52657b}
+  .tutorial-panel .tutorial-progress{color:#52657b}
+  .tutorial-spotlight{border-radius:8px}
+  @media(max-height:630px){
+    .tutorial-panel{padding:10px 12px}
+    .tutorial-panel .tutorial-exit{padding-top:10px}
+    .tutorial-panel p{font-size:12px;margin-bottom:8px}
+    .tutorial-panel h2{font-size:16px;margin:4px 0}
+  }
+}

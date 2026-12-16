@@ -1,6 +1,6 @@
 {
-  "label": "Alfa 0.13",
-  "release_date": "2026-10-06",
+  "label": "Alfa 0.14",
+  "release_date": "2026-12-16",
   "model_version": "0.13.0-alpha.collective1.mean1.debt4.remote1.controls1.preview1.audit1.real2026.tourism2.distribution1.migration2",
   "engine_id": "js-national-v1",
   "measures": 67,
@@ -21,6 +21,12 @@
     "simulator": "https://www.algohabraquehacer.com/vivienda_simulator.html"
   },
   "changes": [
+    "Portada móvil con animación y accesos a Cómo jugar, Aviso importante y Roadmap.",
+    "Navegación móvil de cuatro pestañas, cronograma fijo y tutorial adaptado.",
+    "Calle de felicidad colectiva y mapas animados para los cuatro indicadores nacionales.",
+    "Lidealisto con maqueta en Datos y balanzas en los desplegables de Medidas y Turno.",
+    "Gráfico de evolución con selección de variables y editor móvil de medidas por pasos.",
+    "Ilustraciones animadas para las 67 medidas y descripciones con conceptos clave destacados.",
     "Escenario nacional con demografía dinámica, referencias oficiales y fuentes consultables.",
     "Impuestos y presupuestos ajustables en ambos sentidos, persistentes y con comprobación de financiación.",
     "Informes trimestrales con curvas superpuestas del último año y balance final de partida.",
