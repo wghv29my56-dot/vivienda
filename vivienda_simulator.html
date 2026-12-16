@@ -18,37 +18,44 @@
 <link rel="stylesheet" href="assets/simulator/bug-report.css?v=1">
 <link rel="stylesheet" href="assets/simulator/mobile-redesign.css?v=alpha-015">
 <style>
-.plano-entrada{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px;background:#1d3556;color:white;padding:clamp(20px,4vw,48px)}
+.plano-entrada{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,4vw,60px);background:#1d3556;color:white;padding:clamp(40px,5vw,68px) clamp(28px,4vw,54px)}
 #setup.shell{max-width:1180px}
-#setup .plano-entrada h1{font:700 clamp(38px,5vw,68px)/.99 Georgia,serif;letter-spacing:-.045em;margin:8px 0 16px}
+#setup .plano-entrada h1{font:700 clamp(38px,4.65vw,60px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:0 0 20px}
 .plano-entrada .intro,.plano-entrada .turn-help,.plano-entrada .session-note{color:#dbe7f6}
-.plano-entrada .intro{font-size:16px;margin-bottom:24px}
-.plano-entrada .section-title{margin:0 0 9px;color:white}
-.plano-entrada .years{gap:4px}
-.plano-entrada .choice{padding:9px 2px;background:#263f60;color:white;border:1px solid #6b819d;border-radius:0}
+.plano-entrada .intro{font-size:17px;line-height:1.5;margin-bottom:38px;text-wrap:balance}
+.plano-entrada .section-title{margin:0 0 15px;color:white}
+.plano-entrada .years{gap:9px}
+.plano-entrada .choice{padding:12px 2px;background:#263f60;color:white;border:1px solid #6b819d;border-radius:0}
 .plano-entrada .choice small{color:#dbe7f6}
 .plano-entrada .choice.active{background:#fff;color:#1d3556;box-shadow:none}
 .plano-entrada .choice.active small{color:#415777}
-.plano-entrada .start-button{background:white;color:#1d3556;border-radius:0;margin:12px 0 0;width:100%;max-width:100%}
-.plano-entrada .session-note{text-align:left;margin:8px 0 0}
-.plano-entrada .turn-help{margin:9px 0 0}
+.plano-entrada .start-button{background:white;color:#1d3556;border-radius:0;margin:26px 0 0;width:100%;max-width:100%}
+.plano-entrada .session-note{text-align:center;margin:14px 0 0}
+.plano-entrada .turn-help{margin:13px 0 0}
 .plano-demo{min-width:0;margin:0;display:grid;grid-template-rows:minmax(0,1fr);border-left:1px solid #57718f;padding-left:23px}
 .plano-vista{--plano-cabecera:60px;position:relative;overflow:hidden;background:#182e4b;min-height:clamp(230px,26vw,340px)}
 .plano-vista canvas{position:absolute;bottom:0;left:0;display:block;width:100%;height:calc(100% - var(--plano-cabecera));object-fit:cover}
 .plano-medida{position:absolute;top:0;left:0;right:0;height:var(--plano-cabecera);display:flex;align-items:center;margin:0;padding:8px 16px;background:#1d3556;color:#fff;border-bottom:1px solid #57718f;font:700 clamp(16px,1.75vw,22px)/1.12 Georgia,serif}
 .plano-medida span{display:block;width:100%;text-align:center}
-.plano-lectura{margin:28px 0}
-.plano-lectura .how-to-play,.plano-lectura .disclaimer{margin:0;padding:20px;border:0;border-radius:0;color:#1d3556;background:transparent}
-.plano-lectura .how-to-play > strong,.plano-lectura .disclaimer > strong{display:block;font:700 22px/1.15 Georgia,serif;text-transform:none;letter-spacing:0;margin:0 0 14px;color:#1d3556}
-.plano-lectura .how-to-play ul{list-style:none;padding:0;margin:0;gap:10px}
-.plano-lectura .how-to-play li,.plano-lectura .disclaimer p{color:#1d3556;font-size:14px;line-height:1.55}
-.plano-textos{border-top:2px solid #1d3556;border-bottom:1px solid #c3ceda}
-.plano-textos .how-to-play li+li{border-top:1px solid #c3ceda;padding-top:8px}
+.plano-lectura{margin:clamp(40px,5vw,64px) 0}
+.plano-lectura .how-to-play,.plano-lectura .disclaimer{margin:0;padding:clamp(22px,3vw,38px);border:0;border-radius:0;box-shadow:none;color:#1d3556;background:transparent}
+.plano-lectura .how-to-play > strong,.plano-lectura .disclaimer > strong{display:block;font:700 26px/1.15 Georgia,serif;text-transform:none;letter-spacing:0;margin:0 0 22px;color:#1d3556}
+.plano-lectura .how-to-play ul{list-style:none;padding:0;margin:0;gap:15px}
+.plano-lectura .how-to-play li,.plano-lectura .disclaimer p{color:#354e6b;font-size:15px;line-height:1.65}
+.plano-textos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
+.plano-textos .how-to-play li+li{border-top:1px solid #d6dee7;padding-top:15px}
 .plano-textos .disclaimer{background:#eef1f6}
+.plano-textos .disclaimer p+p{margin-top:16px}
+@media(max-width:900px){.plano-textos{grid-template-columns:1fr}}
+@media(min-width:721px) and (max-width:850px){
+  #setup .plano-entrada>div{display:contents}
+  #setup .plano-entrada{gap:0}
+  #setup .plano-demo{grid-row:3;width:100%;max-width:500px;justify-self:center;margin-bottom:34px}
+}
 @media(max-width:850px){.plano-entrada{grid-template-columns:1fr;gap:23px}.plano-demo{border-left:0;border-top:1px solid #57718f;padding:17px 0 0}}
 </style>
 <link rel="stylesheet" href="assets/simulator/motion-selector.css?v=alpha-015">
-<link rel="stylesheet" href="assets/simulator/mobile-game.css?v=alpha-015">
+<link rel="stylesheet" href="assets/simulator/mobile-game.css?v=alpha-015-spacing">
 <link rel="stylesheet" href="assets/simulator/remote-client.css?v=static-ui-3"></head>
 <body>
 <header><div class="shell"><a href="index.html" class="brand"><img src="assets/brand/vivienda-thinktank-logo-final.png" alt="">VIVIENDA <span style="font-weight:400">SIMULATOR</span></a><span id="sim-version" class="version-label">Alfa 0.15</span></div></header>
